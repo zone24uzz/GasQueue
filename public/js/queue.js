@@ -129,11 +129,16 @@ joinBtn.addEventListener('click', async () => {
   joinBtn.disabled = true;
   joinBtn.textContent = 'Yuklanmoqda...';
 
+  // Include phone & carNumber if user is logged in
+  const savedUser = JSON.parse(sessionStorage.getItem('gazqueue_user') || 'null');
+  const phone     = savedUser?.phone     || null;
+  const carNumber = savedUser?.carNumber || null;
+
   try {
     const res = await fetch('/api/join', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name })
+      body: JSON.stringify({ name, phone, carNumber })
     });
     const data = await res.json();
     if (!res.ok) { showError(data.error); return; }

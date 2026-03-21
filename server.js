@@ -149,7 +149,7 @@ app.post('/api/join', (req, res) => {
     return res.status(409).json({ error: 'Bu ism allaqachon navbatda' });
 
   const id = req.body.userId || Date.now().toString();
-  const user = { id, name, joinedAt: new Date().toISOString() };
+  const user = { id, name, phone: req.body.phone || null, carNumber: req.body.carNumber || null, joinedAt: new Date().toISOString() };
   queue.push(user);
   broadcast();
   addNotification(id, 'GazQueue', `Siz navbatga yozildingiz 🎫 — #${queue.length} o'rin`);

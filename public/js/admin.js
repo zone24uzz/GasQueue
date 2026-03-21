@@ -22,8 +22,16 @@ async function loadQueue() {
       list.innerHTML = queue.map((u, i) => `
         <div class="queue-item ${i === 0 ? 'first' : ''}">
           <span style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:${i === 0 ? 'var(--accent2)' : 'var(--surface)'};color:${i === 0 ? '#fff' : 'var(--text2)'};border:1.5px solid ${i === 0 ? 'transparent' : 'var(--border)'};">${i + 1}</span>
-          <span style="flex:1;font-weight:600;font-size:14px;">${u.name}</span>
-          <span style="font-size:11px;color:var(--text3);">${new Date(u.joinedAt).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}</span>
+          <div style="flex:1;min-width:0;">
+            <p style="margin:0;font-weight:600;font-size:14px;color:var(--text);">${u.name}</p>
+            <p style="margin:0;font-size:12px;color:var(--text3);margin-top:2px;">
+              ${u.phone ? `📞 ${u.phone}` : ''}
+              ${u.phone && u.carNumber ? ' · ' : ''}
+              ${u.carNumber ? `🚗 ${u.carNumber}` : ''}
+              ${!u.phone && !u.carNumber ? 'Mehmon' : ''}
+            </p>
+          </div>
+          <span style="font-size:11px;color:var(--text3);flex-shrink:0;">${new Date(u.joinedAt).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}</span>
         </div>`).join('');
     }
   } catch (e) {
