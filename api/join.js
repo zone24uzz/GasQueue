@@ -9,13 +9,14 @@ export default async function handler(req, res) {
   const name = (req.body?.name || '').trim();
   if (!name) return res.status(400).json({ error: 'Ism kiritilmagan' });
   if (name.length > 30) return res.status(400).json({ error: 'Ism juda uzun' });
-
+  const carNumber = (req.body?.carNumber || '').trim().toUpperCase();
+  if (!carNumber) return res.status(400).json({ error: 'Mashina raqami kiritilmagan' });
   const queue = await rget('queue') || [];
   if (queue.find(u => u.name.toLowerCase() === name.toLowerCase()))
     return res.status(409).json({ error: 'Bu ism allaqachon navbatda' });
 
   const id = req.body?.userId || Date.now().toString();
-  const user = { id, name, phone: req.body?.phone || null, carNumber: req.body?.carNumber || null, joinedAt: new Date().toISOString() };
+  const user = { id, name, carNumber, gasAmount: (req.body?.gasAmount || '').trim() || null, joinedAt: new Date().toISOString() };
   queue.push(user);
   await rset('queue', queue);
 
