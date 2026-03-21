@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — GazQueue</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <style>
+    body { padding-bottom: 32px; }
+    .page-wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner" style="max-width:640px;margin:0 auto;width:100%;padding:0 16px;display:flex;align-items:center;justify-content:space-between;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+        <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;color:#fff" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h2l1 2h13l1-2h2M5 10V6a1 1 0 011-1h3m4 0h3a1 1 0 011 1v4M9 5V3m6 2V3"/>
+          </svg>
+        </div>
+        <span style="color:#fff;font-weight:800;font-size:18px;">GazQueue</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="background:rgba(255,255,255,0.2);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;letter-spacing:0.5px;">ADMIN</span>
+        <button id="btn-logout" style="color:rgba(255,255,255,0.85);font-size:12px;font-weight:600;background:rgba(255,255,255,0.15);border:none;padding:7px 12px;border-radius:9px;cursor:pointer;">Chiqish</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrap admin-page-wrap">
+
+    <!-- Stats -->
+    <div class="admin-stats-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="card" style="padding:20px;text-align:center;">
+        <p id="admin-count" style="font-size:40px;font-weight:800;color:var(--accent);margin:0 0 4px;line-height:1;">0</p>
+        <p style="color:var(--text3);font-size:12px;font-weight:600;margin:0;">Navbatdagi kishilar</p>
+      </div>
+      <div class="card" style="padding:20px;text-align:center;">
+        <p id="admin-served" style="font-size:40px;font-weight:800;color:var(--accent2);margin:0 0 4px;line-height:1;">0</p>
+        <p style="color:var(--text3);font-size:12px;font-weight:600;margin:0;">Xizmat ko'rsatildi</p>
+      </div>
+    </div>
+
+    <!-- Serving banner -->
+    <div id="serving-banner" class="admin-full" style="display:none;background:rgba(34,197,94,0.1);border:1.5px solid rgba(34,197,94,0.3);border-radius:var(--radius);padding:16px;text-align:center;">
+      <p style="color:var(--accent2);font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin:0 0 6px;">Hozir xizmat ko'rsatilmoqda</p>
+      <p id="serving-name" style="font-size:24px;font-weight:800;color:var(--text);margin:0;"></p>
+    </div>
+
+    <div class="admin-layout">
+    <!-- Controls -->
+    <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px;">
+      <p style="font-size:14px;font-weight:700;color:var(--text);margin:0 0 4px;">Boshqaruv</p>
+      <button id="btn-next" class="btn-primary" style="width:100%;padding:15px;font-size:15px;border-radius:var(--radius-sm);">
+        <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+        Keyingi mijoz
+      </button>
+      <button id="btn-clear" class="btn-danger" style="width:100%;padding:14px;font-size:14px;border-radius:var(--radius-sm);">
+        <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        Navbatni tozalash
+      </button>
+    </div>
+
+    <!-- Live queue -->
+    <div class="card" style="padding:20px;">
+      <p style="font-size:14px;font-weight:700;color:var(--text);margin:0 0 14px;">Navbat ro'yxati</p>
+      <div id="admin-queue-list" style="display:flex;flex-direction:column;gap:8px;">
+        <p style="text-align:center;color:var(--text3);font-size:14px;padding:16px 0;">Navbat bo'sh</p>
+      </div>
+    </div>
+
+    </div><!-- end admin-layout -->
+
+    <!-- Registered users -->
+    <div class="card admin-full" style="padding:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <p style="font-size:14px;font-weight:700;color:var(--text);margin:0;">Ro'yxatdan o'tgan foydalanuvchilar</p>
+        <span id="users-count" style="font-size:12px;font-weight:700;background:var(--accent-bg);color:var(--accent);padding:4px 10px;border-radius:20px;">0</span>
+      </div>
+      <div id="users-list" style="display:flex;flex-direction:column;gap:8px;">
+        <p style="text-align:center;color:var(--text3);font-size:14px;padding:16px 0;">Foydalanuvchilar yo'q</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
